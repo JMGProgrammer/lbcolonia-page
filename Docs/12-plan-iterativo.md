@@ -191,6 +191,12 @@ Medición de duración: en **sesiones de trabajo** (una sesión = un par de hora
 - `src/layouts/Base.astro`: `ogImage` apunta ahora a `/logo-lbc-bgr.webp`.
 - Verificación: `npm run build` verde; no se tocó UI pública ni lógica de rutas, solo compresión de assets estáticos.
 
+**Estado de la sesión adicional (2026-12-24) — ingreso Independiente de JL + temporada 2027 (sin tag, entrega paralela a IT5)**:
+- Migración `0009_independiente_temporada_2027.sql`: club Independiente de JL (slug `independiente-jl`, escudo ya en `public/escudos/`), equipo en categoría Primera, temporada 2026 pasada a `finalizado`, torneo `Primera División 2027` (temporada 2027, estado `proximo`) y fixture completo de 10 fechas (ida y vuelta, 5 clubes, sábados 19:00/21:00, inicio 03/04/2027).
+- `src/lib/clubes-info.ts`: entrada `independiente-jl` en `CULTURA_CLUBES` (reseña, colores y gimnasio marcados `[a confirmar con la liga]`).
+- Escudo ya resuelto en `src/lib/escudos.ts` (`ESCUDOS_LOCALES`).
+- Verificación pendiente: `npm run build` verde y aplicación de la migración `0009` en la base real.
+
 **Estado de la sesión adicional (2026-12-24) — rework total de diseño del sitio público (sin tag, entrega paralela a IT5)**:
 - Tipografía: Archivo variable → Archivo wdth-normal self-hosted en `public/fonts/` (`archivo-latin-wdth-normal.woff2` + `archivo-latin-ext-wdth-normal.woff2`), `font-stretch: 62% 125%`; clases `.titular` (68%) y `.condensado` (72%).
 - Paleta afinada a los afiches oficiales: navy más oscuro, orange más brillante, agregado `blue-500` para la franja institucional; `ink`, `paper`, `paper-muted` ajustados.

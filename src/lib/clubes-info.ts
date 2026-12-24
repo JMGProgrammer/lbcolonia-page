@@ -65,6 +65,17 @@ export const CULTURA_CLUBES: Record<string, ClubCultura> = {
     resena:
       'Referente indiscutido del deporte de Colonia Valdense y la región de inmigración piamontesa, el CAC Valdense se distingue por su impecable conducta formativa, respeto deportivo y desarrollo continuo de categorías infantiles y juveniles. Sus divisiones de base son un semillero inagotable de básquetbol para el departamento.',
   },
+  'independiente-jl': {
+    nombreOficial: 'Club Atlético Independiente de JL',
+    apodo: 'Independiente de JL',
+    fundacion: '[a confirmar con la liga]',
+    ciudad: '[a confirmar con la liga]',
+    colores: '[a confirmar con la liga]',
+    gimnasioNombre: 'Gimnasio de Independiente de JL [a confirmar con la liga]',
+    hito: 'Nuevo club afiliado a la LBC para la temporada 2027.',
+    resena:
+      'Club Atlético Independiente de JL se suma a la Liga de Básquetbol de Colonia a partir de la temporada 2027. Su ficha, plantel y fixture se cargan desde el panel de la liga.',
+  },
 };
 
 export function obtenerCulturaClub(slug: string, nombre: string): ClubCultura {

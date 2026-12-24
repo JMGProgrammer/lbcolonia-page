@@ -70,11 +70,11 @@ export const CULTURA_CLUBES: Record<string, ClubCultura> = {
     apodo: 'Independiente de JL',
     fundacion: '[a confirmar con la liga]',
     ciudad: '[a confirmar con la liga]',
-    colores: '[a confirmar con la liga]',
-    gimnasioNombre: 'Gimnasio de Independiente de JL [a confirmar con la liga]',
-    hito: 'Nuevo club afiliado a la LBC para la temporada 2027.',
+    colores: 'Azul y Rojo (preview, a confirmar con la liga)',
+    gimnasioNombre: 'Gimnasio CAI (Club Atletico Independiente) [a confirmar con la liga]',
+    hito: 'Nuevo club afiliado a la LBC para la temporada 2027 (preview de plan de proyecto).',
     resena:
-      'Club Atlético Independiente de JL se suma a la Liga de Básquetbol de Colonia a partir de la temporada 2027. Su ficha, plantel y fixture se cargan desde el panel de la liga.',
+      'Club Atlético Independiente de JL se suma a la Liga de Básquetbol de Colonia a partir de la temporada 2027 (preview). Su ficha, plantel y fixture se cargan desde el panel de la liga una vez confirmado por la secretaría.',
   },
 };
 

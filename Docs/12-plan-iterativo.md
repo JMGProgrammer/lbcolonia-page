@@ -192,10 +192,11 @@ Medición de duración: en **sesiones de trabajo** (una sesión = un par de hora
 - Verificación: `npm run build` verde; no se tocó UI pública ni lógica de rutas, solo compresión de assets estáticos.
 
 **Estado de la sesión adicional (2026-12-24) — ingreso Independiente de JL + temporada 2027 (sin tag, entrega paralela a IT5)**:
-- Migración `0009_independiente_temporada_2027.sql`: club Independiente de JL (slug `independiente-jl`, escudo ya en `public/escudos/`), equipo en categoría Primera, temporada 2026 pasada a `finalizado`, torneo `Primera División 2027` (temporada 2027, estado `proximo`) y fixture completo de 10 fechas (ida y vuelta, 5 clubes, sábados 19:00/21:00, inicio 03/04/2027).
-- `src/lib/clubes-info.ts`: entrada `independiente-jl` en `CULTURA_CLUBES` (reseña, colores y gimnasio marcados `[a confirmar con la liga]`).
+- Migración `0009_independiente_temporada_2027.sql`: club Independiente de JL (slug `independiente-jl`), equipo en categoría Primera, temporada 2026 pasada a `finalizado`, torneo `Primera División 2027` (temporada 2027, estado `proximo`) y fixture completo de 10 fechas (ida y vuelta, 5 clubes, sábados 19:00/21:00, inicio 03/04/2027).
+- Migración `0010_independiente_datos_preview.sql`: colores azul y rojo aproximados por camiseta, gimnasio "Gimnasio CAI (Club Atletico Independiente)", todo marcado `[a confirmar con la liga]`.
+- `src/lib/clubes-info.ts`: entrada `independiente-jl` en `CULTURA_CLUBES` con reseña, colores y gimnasio (preview, a confirmar).
 - Escudo ya resuelto en `src/lib/escudos.ts` (`ESCUDOS_LOCALES`).
-- Verificación pendiente: `npm run build` verde y aplicación de la migración `0009` en la base real.
+- Verificación: `npm run build` verde; migraciones `0009` y `0010` aplicadas a la base real (`db push`).
 
 **Estado de la sesión adicional (2026-12-24) — rework total de diseño del sitio público (sin tag, entrega paralela a IT5)**:
 - Tipografía: Archivo variable → Archivo wdth-normal self-hosted en `public/fonts/` (`archivo-latin-wdth-normal.woff2` + `archivo-latin-ext-wdth-normal.woff2`), `font-stretch: 62% 125%`; clases `.titular` (68%) y `.condensado` (72%).

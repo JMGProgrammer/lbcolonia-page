@@ -13,18 +13,20 @@ Historial invertido (lo nuevo arriba). Los tags marcan versiones entregables: `v
 ### Verificación
 - `npm run build` verde; no se tocó UI pública ni lógica de rutas, solo compresión de assets estáticos.
 
-## 2026-12-24 · Ingreso Independiente de JL + temporada 2027 (sin tag)
+## 2026-12-24 · Ingreso Independiente de JL + temporada 2027 (preview, sin tag)
 
 ### Added
 - Migración `0009_independiente_temporada_2027.sql`: club Independiente de JL (`slug: independiente-jl`), equipo en Primera, temporada 2026 pasada a `finalizado`, torneo `Primera División 2027` (2027, `proximo`) y fixture completo de 10 fechas (ida y vuelta, 5 clubes, sábados 19:00/21:00, inicio 03/04/2027).
+- Migración `0010_independiente_datos_preview.sql`: colores azul y rojo aproximados por camiseta, gimnasio "Gimnasio CAI (Club Atletico Independiente)".
 - Entrada `independiente-jl` en `CULTURA_CLUBES` de `src/lib/clubes-info.ts`.
 - Escudo ya presente en `public/escudos/independiente-jl-rbg-logo.webp` y resuelto en `src/lib/escudos.ts`.
 
 ### Changed
-- Colores y gimnasio del Independiente marcados `[a confirmar con la liga]`; sedes del fixture también pendientes de confirmación por la liga (ajustables desde `/admin/fixture`).
+- Colores y gimnasio del Independiente marcados `[a confirmar con la liga]` (preview de plan de proyecto); sedes del fixture también pendientes (ajustables desde `/admin/fixture`).
+- Sin fichas ni fechas originales (aún sin confirmar por la liga).
 
 ### Verificación
-- Pendiente: `npm run build` verde y `supabase db push` de la migración `0009` en la base real.
+- `npm run build` verde; migraciones `0009` y `0010` aplicadas a la base real (`db push`).
 
 ## 2026-12-24 · Rework total de diseño del sitio público (sin tag)
 

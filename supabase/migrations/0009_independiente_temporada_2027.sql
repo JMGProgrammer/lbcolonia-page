@@ -75,44 +75,44 @@ begin
   insert into partidos (org_id, torneo_id, ronda, fecha_hora, sede, equipo_local_id, equipo_visitante_id, estado, nota_publica)
   values
     -- Fecha 1 · sábado 03/04/2027 · Independiente descansa
-    (v_org, v_torneo_2027, '1', make_timestamptz(2027, 4, 3, 19, 0, 0, 'America/Montevideo'), null, 'Sede y anfitrión a confirmar por la liga', v_eq_plaza, v_eq_rowin, 'programado', null),
-    (v_org, v_torneo_2027, '1', make_timestamptz(2027, 4, 3, 21, 0, 0, 'America/Montevideo'), null, 'Sede y anfitrión a confirmar por la liga', v_eq_estud, v_eq_juv, 'programado', null),
+    (v_org, v_torneo_2027, '1', make_timestamptz(2027, 4, 3, 19, 0, 0, 'America/Montevideo'), null, v_eq_plaza, v_eq_rowin, 'programado', 'Sede y anfitrión a confirmar por la liga'),
+    (v_org, v_torneo_2027, '1', make_timestamptz(2027, 4, 3, 21, 0, 0, 'America/Montevideo'), null, v_eq_estud, v_eq_juv, 'programado', 'Sede y anfitrión a confirmar por la liga'),
 
     -- Fecha 2 · sábado 10/04/2027 · Juventud descansa
-    (v_org, v_torneo_2027, '2', make_timestamptz(2027, 4, 10, 19, 0, 0, 'America/Montevideo'), null, 'Sede y anfitrión a confirmar por la liga', v_eq_plaza, v_eq_estud, 'programado', null),
-    (v_org, v_torneo_2027, '2', make_timestamptz(2027, 4, 10, 21, 0, 0, 'America/Montevideo'), null, 'Sede y anfitrión a confirmar por la liga', v_eq_rowin, v_eq_ind, 'programado', null),
+    (v_org, v_torneo_2027, '2', make_timestamptz(2027, 4, 10, 19, 0, 0, 'America/Montevideo'), null, v_eq_plaza, v_eq_estud, 'programado', 'Sede y anfitrión a confirmar por la liga'),
+    (v_org, v_torneo_2027, '2', make_timestamptz(2027, 4, 10, 21, 0, 0, 'America/Montevideo'), null, v_eq_rowin, v_eq_ind, 'programado', 'Sede y anfitrión a confirmar por la liga'),
 
     -- Fecha 3 · sábado 17/04/2027 · Rowing descansa
-    (v_org, v_torneo_2027, '3', make_timestamptz(2027, 4, 17, 19, 0, 0, 'America/Montevideo'), null, 'Sede y anfitrión a confirmar por la liga', v_eq_plaza, v_eq_juv, 'programado', null),
-    (v_org, v_torneo_2027, '3', make_timestamptz(2027, 4, 17, 21, 0, 0, 'America/Montevideo'), null, 'Sede y anfitrión a confirmar por la liga', v_eq_estud, v_eq_ind, 'programado', null),
+    (v_org, v_torneo_2027, '3', make_timestamptz(2027, 4, 17, 19, 0, 0, 'America/Montevideo'), null, v_eq_plaza, v_eq_juv, 'programado', 'Sede y anfitrión a confirmar por la liga'),
+    (v_org, v_torneo_2027, '3', make_timestamptz(2027, 4, 17, 21, 0, 0, 'America/Montevideo'), null, v_eq_estud, v_eq_ind, 'programado', 'Sede y anfitrión a confirmar por la liga'),
 
     -- Fecha 4 · sábado 24/04/2027 · Estudiantes descansa
-    (v_org, v_torneo_2027, '4', make_timestamptz(2027, 4, 24, 19, 0, 0, 'America/Montevideo'), null, 'Sede y anfitrión a confirmar por la liga', v_eq_plaza, v_eq_ind, 'programado', null),
-    (v_org, v_torneo_2027, '4', make_timestamptz(2027, 4, 24, 21, 0, 0, 'America/Montevideo'), null, 'Sede y anfitrión a confirmar por la liga', v_eq_rowin, v_eq_juv, 'programado', null),
+    (v_org, v_torneo_2027, '4', make_timestamptz(2027, 4, 24, 19, 0, 0, 'America/Montevideo'), null, v_eq_plaza, v_eq_ind, 'programado', 'Sede y anfitrión a confirmar por la liga'),
+    (v_org, v_torneo_2027, '4', make_timestamptz(2027, 4, 24, 21, 0, 0, 'America/Montevideo'), null, v_eq_rowin, v_eq_juv, 'programado', 'Sede y anfitrión a confirmar por la liga'),
 
     -- Fecha 5 · sábado 01/05/2027 · Plaza descansa
-    (v_org, v_torneo_2027, '5', make_timestamptz(2027, 5, 1, 19, 0, 0, 'America/Montevideo'), null, 'Sede y anfitrión a confirmar por la liga', v_eq_rowin, v_eq_estud, 'programado', null),
-    (v_org, v_torneo_2027, '5', make_timestamptz(2027, 5, 1, 21, 0, 0, 'America/Montevideo'), null, 'Sede y anfitrión a confirmar por la liga', v_eq_juv, v_eq_ind, 'programado', null),
+    (v_org, v_torneo_2027, '5', make_timestamptz(2027, 5, 1, 19, 0, 0, 'America/Montevideo'), null, v_eq_rowin, v_eq_estud, 'programado', 'Sede y anfitrión a confirmar por la liga'),
+    (v_org, v_torneo_2027, '5', make_timestamptz(2027, 5, 1, 21, 0, 0, 'America/Montevideo'), null, v_eq_juv, v_eq_ind, 'programado', 'Sede y anfitrión a confirmar por la liga'),
 
     -- Fecha 6 · sábado 08/05/2027 · Independiente descansa (vuelta)
-    (v_org, v_torneo_2027, '6', make_timestamptz(2027, 5, 8, 19, 0, 0, 'America/Montevideo'), null, 'Sede y anfitrión a confirmar por la liga', v_eq_rowin, v_eq_plaza, 'programado', null),
-    (v_org, v_torneo_2027, '6', make_timestamptz(2027, 5, 8, 21, 0, 0, 'America/Montevideo'), null, 'Sede y anfitrión a confirmar por la liga', v_eq_juv, v_eq_estud, 'programado', null),
+    (v_org, v_torneo_2027, '6', make_timestamptz(2027, 5, 8, 19, 0, 0, 'America/Montevideo'), null, v_eq_rowin, v_eq_plaza, 'programado', 'Sede y anfitrión a confirmar por la liga'),
+    (v_org, v_torneo_2027, '6', make_timestamptz(2027, 5, 8, 21, 0, 0, 'America/Montevideo'), null, v_eq_juv, v_eq_estud, 'programado', 'Sede y anfitrión a confirmar por la liga'),
 
     -- Fecha 7 · sábado 15/05/2027 · Juventud descansa (vuelta)
-    (v_org, v_torneo_2027, '7', make_timestamptz(2027, 5, 15, 19, 0, 0, 'America/Montevideo'), null, 'Sede y anfitrión a confirmar por la liga', v_eq_estud, v_eq_plaza, 'programado', null),
-    (v_org, v_torneo_2027, '7', make_timestamptz(2027, 5, 15, 21, 0, 0, 'America/Montevideo'), null, 'Sede y anfitrión a confirmar por la liga', v_eq_ind, v_eq_rowin, 'programado', null),
+    (v_org, v_torneo_2027, '7', make_timestamptz(2027, 5, 15, 19, 0, 0, 'America/Montevideo'), null, v_eq_estud, v_eq_plaza, 'programado', 'Sede y anfitrión a confirmar por la liga'),
+    (v_org, v_torneo_2027, '7', make_timestamptz(2027, 5, 15, 21, 0, 0, 'America/Montevideo'), null, v_eq_ind, v_eq_rowin, 'programado', 'Sede y anfitrión a confirmar por la liga'),
 
     -- Fecha 8 · sábado 22/05/2027 · Estudiantes descansa (vuelta)
-    (v_org, v_torneo_2027, '8', make_timestamptz(2027, 5, 22, 19, 0, 0, 'America/Montevideo'), null, 'Sede y anfitrión a confirmar por la liga', v_eq_juv, v_eq_rowin, 'programado', null),
-    (v_org, v_torneo_2027, '8', make_timestamptz(2027, 5, 22, 21, 0, 0, 'America/Montevideo'), null, 'Sede y anfitrión a confirmar por la liga', v_eq_ind, v_eq_plaza, 'programado', null),
+    (v_org, v_torneo_2027, '8', make_timestamptz(2027, 5, 22, 19, 0, 0, 'America/Montevideo'), null, v_eq_juv, v_eq_rowin, 'programado', 'Sede y anfitrión a confirmar por la liga'),
+    (v_org, v_torneo_2027, '8', make_timestamptz(2027, 5, 22, 21, 0, 0, 'America/Montevideo'), null, v_eq_ind, v_eq_plaza, 'programado', 'Sede y anfitrión a confirmar por la liga'),
 
     -- Fecha 9 · sábado 29/05/2027 · Rowing descansa (vuelta)
-    (v_org, v_torneo_2027, '9', make_timestamptz(2027, 5, 29, 19, 0, 0, 'America/Montevideo'), null, 'Sede y anfitrión a confirmar por la liga', v_eq_juv, v_eq_plaza, 'programado', null),
-    (v_org, v_torneo_2027, '9', make_timestamptz(2027, 5, 29, 21, 0, 0, 'America/Montevideo'), null, 'Sede y anfitrión a confirmar por la liga', v_eq_ind, v_eq_estud, 'programado', null),
+    (v_org, v_torneo_2027, '9', make_timestamptz(2027, 5, 29, 19, 0, 0, 'America/Montevideo'), null, v_eq_juv, v_eq_plaza, 'programado', 'Sede y anfitrión a confirmar por la liga'),
+    (v_org, v_torneo_2027, '9', make_timestamptz(2027, 5, 29, 21, 0, 0, 'America/Montevideo'), null, v_eq_ind, v_eq_estud, 'programado', 'Sede y anfitrión a confirmar por la liga'),
 
     -- Fecha 10 · sábado 05/06/2027 · Plaza descansa (vuelta)
-    (v_org, v_torneo_2027, '10', make_timestamptz(2027, 6, 5, 19, 0, 0, 'America/Montevideo'), null, 'Sede y anfitrión a confirmar por la liga', v_eq_estud, v_eq_rowin, 'programado', null),
-    (v_org, v_torneo_2027, '10', make_timestamptz(2027, 6, 5, 21, 0, 0, 'America/Montevideo'), null, 'Sede y anfitrión a confirmar por la liga', v_eq_ind, v_eq_juv, 'programado', null);
+    (v_org, v_torneo_2027, '10', make_timestamptz(2027, 6, 5, 19, 0, 0, 'America/Montevideo'), null, v_eq_estud, v_eq_rowin, 'programado', 'Sede y anfitrión a confirmar por la liga'),
+    (v_org, v_torneo_2027, '10', make_timestamptz(2027, 6, 5, 21, 0, 0, 'America/Montevideo'), null, v_eq_ind, v_eq_juv, 'programado', 'Sede y anfitrión a confirmar por la liga');
 
   raise notice '0009 listo · Independiente de JL agregado · temporada 2027 con % partidos',
     (select count(*) from partidos where torneo_id = v_torneo_2027);

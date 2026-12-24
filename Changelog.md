@@ -3,6 +3,16 @@
 Web oficial de la Liga de Básquetbol de Colonia (Uruguay).
 Historial invertido (lo nuevo arriba). Los tags marcan versiones entregables: `v0.1` = web pública (IT1+IT2), `v0.2` = web pública SSR completa (IT3), `v0.3` = Panel de la Liga (IT4), `v0.4` = rediseño UI + perfiles de jugador (post-IT4).
 
+## 2026-12-24 · Limpieza y compresión de assets (sin tag)
+
+### Changed
+- Todas las imágenes de `assets/` convertidas a WebP y reubicadas en `public/` (escudos de clubes, fotos de jugadores, logos de auspiciantes, logo LBC y fallback `without-photo`).
+- Carpeta `assets/` eliminada del repo para evitar duplicados de imágenes.
+- `src/layouts/Base.astro`: `ogImage` apunta ahora a `/logo-lbc-bgr.webp`.
+
+### Verificación
+- `npm run build` verde; no se tocó UI pública ni lógica de rutas, solo compresión de assets estáticos.
+
 ## 2026-11-10 · IT5: carga visual del tablero delegado (sin tag)
 
 ### Changed

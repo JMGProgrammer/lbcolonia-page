@@ -185,6 +185,12 @@ Medición de duración: en **sesiones de trabajo** (una sesión = un par de hora
 - **Fix visual público (2026-11-10)**: la tabla de puntos por cuarto de `/partidos/[id]` usa layout fijo, columna de equipo acotada y parciales/totales centrados en la misma grilla; se eliminó el padding exterior que sobredimensionaba el bloque de dos filas.
 - **Rendimiento público (2026-11-10)**: retirados los dos banners laterales de video (fuente de 58 MB, dos decodificaciones y listeners continuos), fondos fijos y blur de las tarjetas. Logo, favicon, fondo de cancha, textura y portada fallback ahora tienen variantes optimizadas (WebP donde aplica). Escudos, noticias y fotos de jugadores reservan su espacio con skeleton hasta que la imagen decodifica; los datos siguen SSR y no se ocultan artificialmente.
 
+**Estado de la sesión adicional (2026-12-24) — compresión de assets (commit `404e4c0`, pushed a `main`)**:
+- Todas las imágenes de `assets/` convertidas a WebP y reubicadas en `public/` (escudos de 6 clubes, fotos de jugadores, logos de auspiciantes, logo LBC y `without-photo`).
+- Carpeta `assets/` eliminada del repo para evitar duplicados.
+- `src/layouts/Base.astro`: `ogImage` apunta ahora a `/logo-lbc-bgr.webp`.
+- Verificación: `npm run build` verde; no se tocó UI pública ni lógica de rutas, solo compresión de assets estáticos.
+
 ## IT6 — Complejidad del torneo (2-3 sesiones)
 
 - Playoffs: series, bracket, vista de series.

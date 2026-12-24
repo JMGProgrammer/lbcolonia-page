@@ -77,40 +77,48 @@ const colorClub: Record<string, string> = {
   'independiente-jl': '#1e40af', // azul aproximado de camiseta (preview, a confirmar con la liga)
 };
 
-const sponsorsOficiales = [
-  {
-    nombre: 'Montes del Plata',
-    logo: '/images/sponsors/sponsor-montes-del-plata.png',
-    categoria: 'Sponsor Principal',
-  },
-  {
-    nombre: 'Pepsi',
-    logo: '/images/sponsors/sponsor-pepsi.webp',
-    categoria: 'Bebida Oficial',
-  },
-  {
-    nombre: 'Turil',
-    logo: '/images/sponsors/sponsor-turil.png',
-    categoria: 'Transporte Oficial',
-  },
-  {
-    nombre: 'Los Muchachos',
-    logo: '/images/sponsors/sponsor-los-muchachos.png',
-    categoria: 'Auspiciante Oficial',
-  },
-];
+// Espacios de ejemplo para la muestra: reemplazar por los sponsors reales cuando estén acordados.
+const sponsorsEjemplo = ['Sponsor principal', 'Bebida oficial', 'Transporte oficial', 'Auspiciante'];
 ---
 
 <Base>
+  <!-- Anton y Pinyon Script (licencia OFL), incrustadas y recortadas: solo traen las letras de la portada -->
+  <style is:inline>
+    @font-face {
+      font-family: 'PortadaGruesa';
+      font-display: swap;
+      src: url(data:font/woff2;base64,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) format('woff2');
+    }
+    @font-face {
+      font-family: 'Manuscrita';
+      font-display: swap;
+      src: url(data:font/woff2;base64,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) format('woff2');
+    }
+    #t-portada .gruesa {
+      font-family: 'PortadaGruesa', 'Archivo', sans-serif;
+      font-weight: 400;
+      font-stretch: normal;
+      line-height: 1;
+    }
+    #t-portada .manuscrita {
+      font-family: 'Manuscrita', cursive;
+      font-weight: 400;
+      line-height: 0.95;
+      letter-spacing: 0;
+      text-transform: none;
+      text-shadow: 0 3px 10px rgb(15 26 56 / 0.85);
+    }
+  </style>
+
   <!-- PORTADA: el lockup del afiche + jugadores de la liga -->
   <section class="sangria relative overflow-hidden" aria-labelledby="t-portada">
     <img src="/images/court-bg.webp" alt="" class="absolute inset-0 h-full w-full object-cover opacity-45" />
     <div class="absolute inset-0 bg-gradient-to-r from-navy-950 via-navy-950/80 to-navy-950/30"></div>
     <div class="relative mx-auto grid max-w-[1168px] md:grid-cols-[1.15fr_1fr]">
       <div class="relative z-10 self-center py-10 md:py-16">
-        <h1 id="t-portada" class="m-0 condensado text-[clamp(4.2rem,13vw,9.5rem)] leading-[0.86] text-paper uppercase">
-          <span class="block">Primera</span>
-          <span class="block text-orange-500">División</span>
+        <h1 id="t-portada" class="m-0 font-black leading-[0.86]">
+          <span class="gruesa relative block text-[clamp(4rem,11.5vw,9.6rem)]">Primera</span>
+          <span class="manuscrita relative z-10 -mt-[0.29em] block text-[clamp(5rem,14vw,11rem)] text-orange-500">División</span>
         </h1>
         <p class="mt-4 max-w-[34ch] text-lg text-paper-muted">
           Temporada {anioTemporada} de la Liga de Básquetbol de Colonia. Fixture, resultados y posiciones en un solo lugar.
@@ -208,11 +216,12 @@ const sponsorsOficiales = [
   </section>
 
   <section class="sangria mt-8 bg-paper py-10 text-ink" aria-labelledby="t-sponsors">
-    <h2 id="t-sponsors" class="m-0 mb-6 text-center text-2xl font-black">Acompañan a la liga</h2>
-    <ul class="m-0 mx-auto grid max-w-[900px] list-none grid-cols-2 items-center gap-8 p-0 sm:grid-cols-4">
-      {sponsorsOficiales.map((s) => (
-        <li class="flex h-20 items-center justify-center">
-          <img src={s.logo} alt={s.nombre} loading="lazy" class="max-h-full max-w-full object-contain" />
+    <h2 id="t-sponsors" class="m-0 mb-6 text-center text-2xl font-black">Espacios para sponsors</h2>
+    <ul class="m-0 mx-auto grid max-w-[900px] list-none grid-cols-2 gap-3 p-0 sm:grid-cols-4 sm:gap-4">
+      {sponsorsEjemplo.map((espacio) => (
+        <li class="flex min-h-32 flex-col items-center justify-center gap-1 rounded-panel border-2 border-dashed border-ink/30 bg-white px-3 py-5 text-center">
+          <span class="condensado text-2xl font-black uppercase leading-none">Tu marca</span>
+          <span class="text-sm text-ink/70">{espacio}</span>
         </li>
       ))}
     </ul>

@@ -1,101 +1,51 @@
 ---
-// Topbar oficial de la Liga de Básquetbol de Colonia
-// Diseño deportivo, simétrico, alta legibilidad y navegación móvil CSS-only (:has).
+// Cabecera: franja de los afiches + marca + navegación (menú móvil solo CSS con :has).
 const pathname = Astro.url.pathname;
 const links = [
   { href: '/campeonatos', texto: 'Campeonatos' },
-  { href: '/fixture', texto: 'Fixture & Resultados' },
+  { href: '/fixture', texto: 'Fixture' },
   { href: '/tabla', texto: 'Posiciones' },
   { href: '/clubes', texto: 'Clubes' },
-  { href: '/sanciones', texto: 'Tribunal & Sanciones' },
+  { href: '/sanciones', texto: 'Sanciones' },
   { href: '/noticias', texto: 'Noticias' },
 ];
 ---
 
-<header class="sticky top-0 z-40 w-full border-b border-navy-700/80 bg-navy-950">
-  <!-- Top Utility Strip -->
-  <div class="border-b border-navy-800/60 bg-navy-950 px-4 py-1.5 text-[0.68rem] tracking-wider text-paper-muted">
-    <div class="mx-auto flex max-w-[1240px] items-center justify-between">
-      <div class="flex items-center gap-2">
-        <span class="inline-block h-1.5 w-1.5 bg-gold-400 animate-pulse"></span>
-        <span class="font-bold uppercase text-paper/80">Temporada Oficial 2026</span>
-        <span class="hidden sm:inline text-navy-600">|</span>
-        <span class="hidden sm:inline font-medium text-paper/60 uppercase">Federación Uruguaya de Basketball · Afiliada</span>
-      </div>
-      <div class="flex items-center gap-4">
-        <a 
-          href="/panel" 
-          class="flex items-center gap-1.5 font-bold uppercase tracking-widest text-gold-400 hover:text-gold-300 no-underline transition-colors py-0.5"
-        >
-          <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
-          </svg>
-          <span>Acceso Delegados & Liga</span>
-        </a>
-      </div>
-    </div>
-  </div>
-
-  <!-- Main Navigation Bar -->
-  <div class="mx-auto flex min-h-[64px] max-w-[1240px] items-center justify-between gap-4 px-4 py-2">
-    <!-- Brand / Escudo -->
-    <a href="/" class="flex shrink-0 items-center gap-3.5 no-underline group py-1">
-      <span class="image-skeleton image-skeleton-shield relative inline-flex h-10 w-10 shrink-0 items-center justify-center sm:h-11 sm:w-11" data-image-shell>
-        <img
-          src="/logo-lbc-bgr.webp"
-          alt="Escudo de la Liga de Básquetbol de Colonia"
-          width="46"
-          height="54"
-          decoding="async"
-          class="h-full w-full object-contain drop-shadow-[0_4px_12px_rgba(238,107,31,0.25)] transition-transform group-hover:scale-105"
-          data-skeleton-image
-        />
+<header class="sticky top-0 z-40 w-full border-b border-navy-800 bg-navy-950">
+  <div class="franja" aria-hidden="true"></div>
+  <div class="relative mx-auto flex min-h-[68px] max-w-[1200px] items-center gap-4 px-4">
+    <a href="/" class="flex shrink-0 items-center gap-3 no-underline">
+      <img src="/logo-lbc-bgr.webp" alt="" width="46" height="46" class="h-11 w-11 object-contain" />
+      <span class="condensado text-lg font-black uppercase leading-[1.05] text-paper sm:text-xl">
+        Liga de Básquetbol<br />de Colonia
       </span>
-      <div class="flex flex-col leading-none">
-        <span class="flex items-baseline gap-1.5">
-          <strong class="text-xl sm:text-2xl font-black tracking-tight text-paper group-hover:text-gold-400 transition-colors">LBC</strong>
-          <span class="hidden md:inline text-xs font-black tracking-widest uppercase text-gold-400">BÁSQUETBOL</span>
-        </span>
-        <span class="text-[0.62rem] sm:text-[0.68rem] font-bold uppercase tracking-[0.16em] text-paper-muted mt-0.5">
-          Liga de Colonia · Uruguay
-        </span>
-      </div>
     </a>
 
-    <!-- Menu toggle móvil (checkbox CSS-only) -->
-    <input id="topbar-menu" type="checkbox" class="topbar-menu checked:sr-only sr-only" aria-label="Mostrar menú" />
-    <label
-      for="topbar-menu"
-      class="ml-auto cursor-pointer rounded-lg border border-navy-700 bg-navy-900/80 px-3.5 py-2 text-xs font-black uppercase tracking-widest text-paper transition-colors hover:border-orange-500 hover:text-orange-400 lg:hidden"
-    >
+    <input id="topbar-menu" type="checkbox" class="topbar-menu sr-only" aria-label="Mostrar menú" />
+    <label for="topbar-menu" class="ml-auto cursor-pointer rounded border border-navy-700 px-3.5 py-2 text-sm font-bold text-paper lg:hidden">
       Menú
     </label>
 
-    <!-- Nav Desktop Simétrico -->
-    <nav class="topbar-nav hidden lg:flex lg:items-center lg:gap-1.5" aria-label="Navegación principal">
+    <nav class="topbar-nav hidden lg:ml-auto lg:flex lg:items-center lg:gap-1" aria-label="Navegación principal">
       {
         links.map((l) => {
-          const activo = pathname === l.href || (l.href !== '/' && pathname.startsWith(l.href));
+          const activo = pathname.startsWith(l.href);
           return (
             <a
               href={l.href}
-              class={`group relative flex h-10 items-center justify-center whitespace-nowrap rounded-lg px-3.5 text-xs font-black uppercase tracking-wider no-underline transition-all duration-200 ${
-                activo
-                  ? 'bg-white/[0.08] text-white shadow-inner'
-                  : 'text-paper/75 hover:bg-white/[0.06] hover:text-white'
+              aria-current={activo ? 'page' : undefined}
+              class={`border-b-[3px] px-3 py-2.5 text-[0.95rem] font-bold no-underline lg:pb-1.5 ${
+                activo ? 'border-orange-500 text-paper' : 'border-transparent text-paper-muted hover:text-paper'
               }`}
             >
-              <span>{l.texto}</span>
-              <span
-                class={`absolute bottom-1 inset-x-3 h-0.5 rounded-full bg-gradient-to-r from-orange-500 to-gold-400 transition-opacity duration-200 ${
-                  activo ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'
-                }`}
-                aria-hidden="true"
-              ></span>
+              {l.texto}
             </a>
           );
         })
       }
+      <a href="/admin/login" class="mt-2 rounded border border-navy-700 px-3 py-2 text-[0.9rem] font-bold text-paper no-underline hover:border-orange-500 lg:ml-3 lg:mt-0">
+        Ingresar
+      </a>
     </nav>
   </div>
 </header>

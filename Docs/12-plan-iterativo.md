@@ -191,6 +191,17 @@ Medición de duración: en **sesiones de trabajo** (una sesión = un par de hora
 - `src/layouts/Base.astro`: `ogImage` apunta ahora a `/logo-lbc-bgr.webp`.
 - Verificación: `npm run build` verde; no se tocó UI pública ni lógica de rutas, solo compresión de assets estáticos.
 
+**Estado de la sesión adicional (2026-12-24) — rework total de diseño del sitio público (sin tag, entrega paralela a IT5)**:
+- Tipografía: Archivo variable → Archivo wdth-normal self-hosted en `public/fonts/` (`archivo-latin-wdth-normal.woff2` + `archivo-latin-ext-wdth-normal.woff2`), `font-stretch: 62% 125%`; clases `.titular` (68%) y `.condensado` (72%).
+- Paleta afinada a los afiches oficiales: navy más oscuro, orange más brillante, agregado `blue-500` para la franja institucional; `ink`, `paper`, `paper-muted` ajustados.
+- Forma: `--radius-panel` de 0px a 6px (tarjetas con bordes redondeados); se eliminaron las texturas de cancha y cuero de fondo.
+- Nuevas utilidades CSS: `.franja` (gradiente rojo/azul/naranja de los afiches), `.sangria` (bloque a todo ancho), `.boton` y `.boton-linea`, `.card-vigor` simplificado. Se eliminaron `.bg-court-overlay`, `.bg-leather-subtle`, `.glow-orange`, `.text-gradient-gold` y el box-shadow pesado.
+- TopBar simplificada: sin barra superior de temporada, brand "Liga de Básquetbol de Colonia", nav con borde inferior de 3px, botón "Ingresar", menú móvil solo-CSS.
+- Tabla de posiciones reescrita: escudos de club al lado del nombre, columnas dinámicas con `<abbr>`, GF/GC/DIF ocultables en móvil, primera fila con fondo naranja.
+- Navegador de fechas simplificado: chips horizontales scrollables sin flechas ← → ni contador; link al fixture completo.
+- Escudos de clubes recomprimidos a WebP más livianos (ej. plaza-colonia 87 KB → 17 KB).
+- Verificación: `npm run build` verde; no se tocó lógica de datos ni RLS, solo estilos y componentes de UI. Pendiente: barrido responsive 320–1300 con el nuevo diseño antes del checkpoint 5.
+
 ## IT6 — Complejidad del torneo (2-3 sesiones)
 
 - Playoffs: series, bracket, vista de series.

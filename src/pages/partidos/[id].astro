@@ -84,7 +84,7 @@ const descFicha = hayPartido
       <section class="py-20 text-center">
         <h1 class="text-2xl font-extrabold">Partido no encontrado</h1>
         <p class="mt-2 text-paper-muted">No existe ese partido en las competencias activas, o la liga todavía no lo publicó.</p>
-        <a href="/fixture" class="mt-6 inline-block rounded-full bg-orange-500 px-6 py-2.5 text-[0.9rem] font-extrabold text-ink no-underline hover:bg-orange-700">
+        <a href="/fixture" class="mt-6 inline-block rounded bg-orange-500 px-6 py-2.5 text-[0.9rem] font-extrabold text-ink no-underline hover:bg-orange-700">
           Ir al fixture
         </a>
       </section>
@@ -115,10 +115,10 @@ const descFicha = hayPartido
 
             <!-- Marcador / Estado central -->
             <div class="flex flex-col items-center justify-center px-1 text-center sm:px-4">
-              <span class="num text-3xl font-black leading-none text-orange-500 glow-orange sm:text-5xl lg:text-6xl tracking-tight whitespace-nowrap">
+              <span class="num text-3xl font-black leading-none text-orange-500 sm:text-5xl lg:text-6xl tracking-tight whitespace-nowrap">
                 {esResultado ? (partido!.estado === 'walkover' ? 'W.O.' : `${partido!.puntos_local}–${partido!.puntos_visitante}`) : horaCorta(partido!.fecha_hora)}
               </span>
-              <span class={`mt-2 inline-block rounded-full px-2.5 py-0.5 text-[0.62rem] sm:text-xs font-black uppercase tracking-widest ${tonoBadge[badge!.tono]}`}>
+              <span class={`mt-2 inline-block rounded px-2.5 py-0.5 text-[0.62rem] sm:text-xs font-black ${tonoBadge[badge!.tono]}`}>
                 {badge!.texto}
               </span>
               {partido!.sede && (
@@ -235,7 +235,7 @@ const descFicha = hayPartido
                                   <span>{s.nombre_completo}</span>
                                 )}
                               </td>
-                              <td class="num px-2.5 py-2.5 text-right font-black text-orange-500 glow-orange">{s.puntos}</td>
+                              <td class="num px-2.5 py-2.5 text-right font-black text-orange-500">{s.puntos}</td>
                               <td class="num px-2.5 py-2.5 text-right">{s.rebotes ?? 0}</td>
                               <td class="num px-2.5 py-2.5 text-right">{s.asistencias ?? 0}</td>
                               <td class="num px-2.5 py-2.5 text-right">{s.robos ?? 0}</td>

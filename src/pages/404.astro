@@ -47,7 +47,7 @@ const accesos = [
     <div class="mt-7 flex flex-wrap justify-center gap-2.5">
       {
         accesos.map((a) => (
-          <a href={a.href} class="rounded-full border border-navy-700 px-4 py-2 text-[0.88rem] font-bold uppercase tracking-[0.08em] text-paper no-underline transition-colors hover:border-orange-500 hover:bg-orange-500 hover:text-ink">
+          <a href={a.href} class="rounded border border-navy-700 px-4 py-2 text-[0.88rem] font-bold uppercase tracking-[0.08em] text-paper no-underline transition-colors hover:border-orange-500 hover:bg-orange-500 hover:text-ink">
             {a.texto}
           </a>
         ))
@@ -58,7 +58,7 @@ const accesos = [
   {
     ultimos.length > 0 && (
       <section class="pb-12">
-        <p class="mb-3 text-center text-[0.72rem] font-extrabold uppercase tracking-[0.18em] text-gold-400">Últimos resultados · {torneoNombre}</p>
+        <p class="mb-3 text-center text-[0.72rem] font-extrabold text-gold-400">Últimos resultados · {torneoNombre}</p>
         <div class="mx-auto grid max-w-[820px] gap-3">
           {ultimos.map((p) => (
             <ResultCard partido={p} />
@@ -71,7 +71,7 @@ const accesos = [
   {
     proximos.length > 0 && (
       <section class="pb-16">
-        <p class="mb-3 text-center text-[0.72rem] font-extrabold uppercase tracking-[0.18em] text-gold-400">Próxima fecha</p>
+        <p class="mb-3 text-center text-[0.72rem] font-extrabold text-gold-400">Próxima fecha</p>
         <div class="mx-auto grid max-w-[820px] gap-3">
           {proximos.slice(0, 2).map((p) => (
             <div class="rounded-panel border border-navy-700 bg-navy-800 p-4 text-center">

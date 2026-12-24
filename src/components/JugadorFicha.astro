@@ -39,16 +39,16 @@ const hrefJugador = j?.id ? `/jugadores/${j.id}` : '#';
 
 <a
   href={hrefJugador}
-  class={`card-vigor group relative flex flex-col overflow-hidden border ${themeBorder} ${themeBg} ${themeHoverBorder} p-3 no-underline transition-all duration-200 hover:-translate-y-1 hover:shadow-xl cursor-pointer`}
+  class={`card-vigor group relative flex flex-col overflow-hidden border ${themeBorder} ${themeBg} ${themeHoverBorder} p-3 no-underline transition-all duration-200 hover: cursor-pointer`}
 >
   <!-- Cabecera de la ficha: categoría e indicador de estado ante la liga (círculo verde o rojo) -->
   <div class="flex items-center justify-between pb-2 border-b border-navy-800/70">
-    <span class="text-[0.65rem] font-bold uppercase tracking-wider text-paper/60 truncate">
+    <span class="text-[0.65rem] font-bold text-paper/60 truncate">
       {categoriaNombre ?? 'Plantel'}
     </span>
     <div class="flex items-center gap-1.5" title={estaAceptada ? 'Ficha habilitada y aceptada por la liga' : 'Ficha pendiente de validación por secretaría'}>
       <span class={`inline-block h-2.5 w-2.5 rounded-full ${estaAceptada ? 'bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.8)]' : 'bg-red-500 shadow-[0_0_8px_rgba(239,68,68,0.8)]'}`}></span>
-      <span class={`text-[0.62rem] font-black uppercase tracking-wider ${estaAceptada ? 'text-emerald-400' : 'text-red-400'}`}>
+      <span class={`text-[0.62rem] font-black ${estaAceptada ? 'text-emerald-400' : 'text-red-400'}`}>
         {estaAceptada ? 'Aceptada' : 'Pendiente'}
       </span>
     </div>
@@ -80,8 +80,8 @@ const hrefJugador = j?.id ? `/jugadores/${j.id}` : '#';
       </h4>
     </div>
     <div class="flex items-center justify-between text-[0.68rem] text-paper/60 pt-0.5 border-t border-navy-900">
-      <span class="font-medium text-paper/50 uppercase tracking-wider group-hover:text-orange-400 transition-colors">
-        Ver perfil &rarr;
+      <span class="font-medium text-paper/50 group-hover:text-orange-400 transition-colors">
+        Ver perfil
       </span>
       {nacimientoAnio && (
         <span class="num font-bold text-gold-400/90">

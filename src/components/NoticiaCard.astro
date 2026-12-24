@@ -18,7 +18,7 @@ if (!portada) {
   } else if (noticia.slug?.includes('arranco') || noticia.slug?.includes('primera')) {
     portada = '/images/afiche-1era-lbc.jpg';
   } else {
-    portada = '/images/action-hero.webp';
+    portada = '/images/court-bg.webp';
   }
 }
 
@@ -42,15 +42,15 @@ const fechaIso = fecha ? new Date(fecha).toISOString().slice(0, 10) : undefined;
           decoding="async"
           data-skeleton-image
         />
-        <span class="absolute left-4 top-4 bg-orange-500 px-3 py-1 text-xs font-black uppercase tracking-wider text-ink shadow-lg">Destacado</span>
+        <span class="absolute left-4 top-4 bg-orange-500 px-3 py-1 text-xs font-black text-ink">Destacado</span>
       </a>
       <div class="flex flex-col gap-4 p-6 sm:p-7 md:col-span-6">
         <div class="flex items-center gap-2">
-          <time datetime={fechaIso} class="text-xs font-black uppercase tracking-wider text-gold-400">
+          <time datetime={fechaIso} class="text-xs font-black text-gold-400">
             {fecha ? fechaCorta(fecha) : 'Oficial LBC'}
           </time>
           <span class="text-paper/40">·</span>
-          <span class="text-xs font-bold uppercase tracking-wider text-paper/60">Básquetbol Colonia</span>
+          <span class="text-xs font-bold text-paper/60">Básquetbol Colonia</span>
         </div>
         <a href={`/noticias/${noticia.slug}`} class="block no-underline">
           <h3 class="m-0 text-2xl font-black leading-tight text-paper transition-colors group-hover:text-orange-400 sm:text-3xl">
@@ -60,9 +60,9 @@ const fechaIso = fecha ? new Date(fecha).toISOString().slice(0, 10) : undefined;
         {noticia.bajada && <p class="m-0 text-sm font-medium leading-relaxed text-paper/80 line-clamp-4 sm:text-base">{noticia.bajada}</p>}
         <a
           href={`/noticias/${noticia.slug}`}
-          class="inline-flex items-center gap-1.5 self-start text-xs font-black uppercase tracking-wider text-orange-500 no-underline transition-colors hover:text-orange-400 sm:text-sm"
+          class="inline-flex items-center gap-1.5 self-start text-xs font-black text-orange-500 no-underline transition-colors hover:text-orange-400 sm:text-sm"
         >
-          Leer comunicado oficial &rarr;
+          Leer comunicado oficial
         </a>
         <slot />
       </div>
@@ -73,12 +73,12 @@ const fechaIso = fecha ? new Date(fecha).toISOString().slice(0, 10) : undefined;
         <img src={portada} alt="" class="h-full w-full object-cover transition-transform duration-500 group-hover/mini:scale-105" loading="lazy" decoding="async" data-skeleton-image />
       </span>
       <span class="flex min-w-0 flex-col gap-0.5">
-        <time datetime={fechaIso} class="text-[0.68rem] font-black uppercase tracking-wider text-gold-400">{fecha ? fechaCorta(fecha) : 'Oficial'}</time>
+        <time datetime={fechaIso} class="text-[0.68rem] font-black text-gold-400">{fecha ? fechaCorta(fecha) : 'Oficial'}</time>
         <span class="text-sm font-black leading-snug text-paper line-clamp-2 transition-colors group-hover/mini:text-orange-400">{noticia.titulo}</span>
       </span>
     </a>
   ) : variante === 'horizontal' ? (
-    <article class="card-vigor group relative overflow-hidden p-3.5 transition-all duration-200 hover:border-orange-500/50 hover:shadow-xl">
+    <article class="card-vigor group relative overflow-hidden p-3.5 transition-all duration-200 hover:border-orange-500/50 hover:">
       <a href={`/noticias/${noticia.slug}`} class="flex items-center gap-4 no-underline">
         <div class="image-skeleton relative h-20 w-24 sm:h-24 sm:w-28 shrink-0 overflow-hidden bg-navy-950 border border-navy-800" data-image-shell>
           <img
@@ -91,7 +91,7 @@ const fechaIso = fecha ? new Date(fecha).toISOString().slice(0, 10) : undefined;
           />
         </div>
         <div class="flex min-w-0 flex-1 flex-col gap-1">
-          <time datetime={fechaIso} class="text-[0.7rem] font-black uppercase tracking-wider text-gold-400">
+          <time datetime={fechaIso} class="text-[0.7rem] font-black text-gold-400">
             {fecha ? fechaCorta(fecha) : 'Oficial'}
           </time>
           <h4 class="text-sm sm:text-base font-black leading-snug text-paper group-hover:text-orange-400 transition-colors line-clamp-2">
@@ -106,7 +106,7 @@ const fechaIso = fecha ? new Date(fecha).toISOString().slice(0, 10) : undefined;
       </a>
     </article>
   ) : (
-    <article class="card-vigor group flex flex-col overflow-hidden transition-all duration-300 hover:border-orange-500/50 hover:shadow-2xl">
+    <article class="card-vigor group flex flex-col overflow-hidden transition-all duration-300 hover:border-orange-500/50 hover:">
       <a href={`/noticias/${noticia.slug}`} class="flex h-full flex-col no-underline">
         <div class="image-skeleton relative aspect-video overflow-hidden bg-navy-950 border-b border-navy-800" data-image-shell>
           <img
@@ -121,7 +121,7 @@ const fechaIso = fecha ? new Date(fecha).toISOString().slice(0, 10) : undefined;
           />
           <div class="absolute inset-0 bg-gradient-to-t from-navy-950/90 via-navy-950/20 to-transparent"></div>
           <div class="absolute bottom-2.5 left-3">
-            <time datetime={fechaIso} class="bg-navy-900/90 border border-gold-400/40 px-2.5 py-0.5 text-xs font-black uppercase tracking-wider text-gold-400 shadow-md">
+            <time datetime={fechaIso} class="bg-navy-900/90 border border-gold-400/40 px-2.5 py-0.5 text-xs font-black text-gold-400 shadow-md">
               {fecha ? fechaCorta(fecha) : 'Oficial'}
             </time>
           </div>

@@ -13,6 +13,22 @@ Historial invertido (lo nuevo arriba). Los tags marcan versiones entregables: `v
 ### Verificación
 - `npm run build` verde; no se tocó UI pública ni lógica de rutas, solo compresión de assets estáticos.
 
+## 2026-12-24 · Rework total de diseño del sitio público (sin tag)
+
+### Changed
+- Tipografía: Archivo variable sustituido por Archivo self-hosted en `public/fonts/` (`archivo-latin-wdth-normal.woff2` + `archivo-latin-ext-wdth-normal.woff2`), anchura normal con `font-stretch 62%–125%`; nuevas clases `.titular` y `.condensado`.
+- Paleta afinada a los afiches oficiales: `navy-950` #0f1a38, `navy-900` #172650, `navy-800` #223566, `navy-700` #33498a, `orange-500` #f68b1f, `orange-700` #c96d0f, `red-500` #dd2c35, `blue-500` #2458b8, `gold-400` #efc75e, `ink` #0b1228, `paper` #f6f4ef, `paper-muted` #b9c3de.
+- Forma: `--radius-panel` de 0px a 6px; eliminadas texturas de cancha y cuero de fondo.
+- Nuevas utilidades CSS: `.franja` (gradiente rojo/azul/naranja), `.sangria`, `.boton`, `.boton-linea`; eliminados `.bg-court-overlay`, `.bg-leather-subtle`, `.glow-orange`, `.text-gradient-gold` y box-shadow pesado.
+- TopBar simplificada: sin barra superior de temporada, brand "Liga de Básquetbol de Colonia", borde inferior de 3px en nav activa, botón "Ingresar".
+- Tabla de posiciones con escudos de club, columnas dinámicas con `<abbr>`, GF/GC/DIF ocultables en móvil, primera fila resaltada.
+- Navegador de fechas: chips horizontales scrollables sin flechas ni contador; link al fixture completo.
+- Escudos de clubes recomprimidos a WebP más livianos.
+- `src/layouts/Base.astro`: `ogImage` ya apuntaba a `/logo-lbc-bgr.webp`.
+
+### Verificación
+- `npm run build` verde; no se tocó lógica de datos, rutas ni RLS, solo estilos y componentes de UI.
+
 ## 2026-11-10 · IT5: carga visual del tablero delegado (sin tag)
 
 ### Changed

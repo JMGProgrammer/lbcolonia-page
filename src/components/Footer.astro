@@ -17,15 +17,16 @@ const info = [
 const anio = new Date().getFullYear();
 ---
 
-<footer class="mt-16 border-t-4 border-red-500 bg-navy-900 py-8 pb-12">
+<footer class="mt-16 bg-navy-900 pb-12">
+  <div class="franja mb-10" aria-hidden="true"></div>
   <div class="mx-auto max-w-[1200px] px-4">
     <div class="grid gap-10 md:grid-cols-[1.2fr_1fr_1fr] md:gap-6">
       <div>
-        <h4 class="mb-2.5 text-[0.75rem] uppercase tracking-[0.18em] text-gold-400">Liga de Básquetbol de Colonia</h4>
-        <p class="text-[0.9rem] text-paper-muted">Órgano organizador del básquetbol federado del departamento. Temporada {anio}.</p>
+        <h4 class="mb-2.5 condensado text-lg font-black uppercase text-paper">Liga de Básquetbol de Colonia</h4>
+        <p class="text-[0.9rem] text-paper-muted">Organiza el básquetbol del departamento de Colonia. Temporada {anio}.</p>
       </div>
       <nav aria-label="Secciones del sitio">
-        <h4 class="mb-2.5 text-[0.75rem] uppercase tracking-[0.18em] text-gold-400">Secciones</h4>
+        <h4 class="mb-2.5 condensado text-lg font-black uppercase text-paper">Secciones</h4>
         <ul class="grid list-none gap-1.5 p-0">
           {
             secciones.map((s) => (
@@ -39,7 +40,7 @@ const anio = new Date().getFullYear();
         </ul>
       </nav>
       <nav aria-label="Información y legales">
-        <h4 class="mb-2.5 text-[0.75rem] uppercase tracking-[0.18em] text-gold-400">Liga</h4>
+        <h4 class="mb-2.5 condensado text-lg font-black uppercase text-paper">Liga</h4>
         <ul class="grid list-none gap-1.5 p-0">
           {
             info.map((s) => (

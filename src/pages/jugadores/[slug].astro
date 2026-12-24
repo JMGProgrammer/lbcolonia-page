@@ -71,10 +71,10 @@ const clubClubObj = jugador?.club_slug
   {
     !jugador ? (
       <section class="py-20 text-center">
-        <h1 class="text-2xl font-black uppercase tracking-wide text-paper">Jugador no encontrado</h1>
+        <h1 class="text-2xl font-black text-paper">Jugador no encontrado</h1>
         <p class="mt-2 text-sm text-paper-muted">No existe ese jugador registrado en las competencias activas de la liga.</p>
-        <a href="/clubes" class="mt-6 inline-block rounded-full bg-orange-500 px-6 py-2.5 text-xs font-black uppercase tracking-wider text-ink no-underline hover:bg-orange-400">
-          Ver clubes y planteles &rarr;
+        <a href="/clubes" class="mt-6 inline-block rounded bg-orange-500 px-6 py-2.5 text-xs font-black text-ink no-underline hover:bg-orange-400">
+          Ver clubes y planteles
         </a>
       </section>
     ) : (
@@ -83,11 +83,11 @@ const clubClubObj = jugador?.club_slug
         <div class="mb-4 flex items-center justify-between gap-3">
           <a
             href={jugador.club_slug ? `/clubes/${jugador.club_slug}` : '/clubes'}
-            class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-orange-400 no-underline transition-colors hover:text-orange-300"
+            class="inline-flex items-center gap-1.5 text-xs font-bold text-orange-400 no-underline transition-colors hover:text-orange-300"
           >
             &larr; Volver a {jugador.club_nombre ?? 'Clubes'}
           </a>
-          <span class="rounded-full bg-navy-800 border border-navy-700 px-2.5 py-0.5 text-[0.65rem] font-bold uppercase tracking-wider text-paper/70">
+          <span class="rounded bg-navy-800 border border-navy-700 px-2.5 py-0.5 text-[0.65rem] font-bold text-paper/70">
             Ficha Oficial LBC
           </span>
         </div>
@@ -106,17 +106,17 @@ const clubClubObj = jugador?.club_slug
 
           <div class="relative z-10 grid gap-6 md:grid-cols-[auto_1fr] md:items-center">
             <!-- Foto de perfil oficial con halo -->
-            <div class="image-skeleton relative mx-auto flex h-36 w-36 sm:h-44 sm:w-44 shrink-0 items-center justify-center overflow-hidden rounded-full border-2 border-gold-400/60 bg-navy-950 p-2 shadow-2xl" data-image-shell>
+            <div class="image-skeleton relative mx-auto flex h-36 w-36 sm:h-44 sm:w-44 shrink-0 items-center justify-center overflow-hidden rounded-full border-2 border-gold-400/60 bg-navy-950 p-2" data-image-shell>
               <img
                 src={jugador.foto_url || '/images/without-photo.webp'}
                 alt={jugador.nombre_completo ?? 'Foto de jugador'}
-                class="h-full w-full object-cover rounded-full"
+                class="h-full w-full object-cover rounded"
                 loading="eager"
                 decoding="async"
                 data-skeleton-image
               />
               {jugador.dorsal != null && (
-                <span class="absolute bottom-1 right-2 rounded-full bg-orange-500 px-2.5 py-0.5 num text-xs font-black text-ink shadow-md">
+                <span class="absolute bottom-1 right-2 rounded bg-orange-500 px-2.5 py-0.5 num text-xs font-black text-ink shadow-md">
                   #{jugador.dorsal}
                 </span>
               )}
@@ -128,21 +128,21 @@ const clubClubObj = jugador?.club_slug
                 {jugador.club_slug && clubClubObj && (
                   <a
                     href={`/clubes/${jugador.club_slug}`}
-                    class="group inline-flex items-center gap-2 rounded-full border border-navy-700 bg-navy-950/80 px-3 py-1 no-underline transition-all hover:border-gold-400"
+                    class="group inline-flex items-center gap-2 rounded border border-navy-700 bg-navy-950/80 px-3 py-1 no-underline transition-all hover:border-gold-400"
                   >
                     <Escudo club={clubClubObj} tam="sm" />
-                    <span class="text-xs font-black uppercase tracking-wider text-paper group-hover:text-gold-400 transition-colors">
+                    <span class="text-xs font-black text-paper group-hover:text-gold-400 transition-colors">
                       {jugador.club_nombre}
                     </span>
                   </a>
                 )}
                 {jugador.categoria_nombre && (
-                  <span class="rounded-full bg-navy-800 border border-navy-700 px-3 py-1 text-xs font-bold uppercase tracking-wider text-paper/80">
+                  <span class="rounded bg-navy-800 border border-navy-700 px-3 py-1 text-xs font-bold text-paper/80">
                     {jugador.categoria_nombre}
                   </span>
                 )}
                 {jugador.posicion && (
-                  <span class="rounded-full bg-orange-500/20 border border-orange-500/40 px-3 py-1 text-xs font-black uppercase tracking-wider text-orange-400">
+                  <span class="rounded bg-orange-500/20 border border-orange-500/40 px-3 py-1 text-xs font-black text-orange-400">
                     {jugador.posicion}
                   </span>
                 )}
@@ -186,11 +186,10 @@ const clubClubObj = jugador?.club_slug
         <!-- BENTO DE PROMEDIOS DE TEMPORADA -->
         <section class="mt-8" aria-labelledby="t-promedios">
           <div class="mb-4 flex items-center justify-between gap-3 border-b border-navy-700/60 pb-2.5">
-            <h2 id="t-promedios" class="m-0 text-lg sm:text-xl font-black uppercase tracking-wide text-paper flex items-center gap-2">
-              <span class="h-2 w-2 rounded-full bg-orange-500"></span>
+            <h2 id="t-promedios" class="m-0 text-lg sm:text-xl font-black text-paper flex items-center gap-2">
               Promedios y Rendimiento {totalActivo?.torneo_nombre ? `· ${totalActivo.torneo_nombre}` : ''}
             </h2>
-            <span class="num text-xs font-bold uppercase tracking-wider text-paper/60">
+            <span class="num text-xs font-bold text-paper/60">
               {pj} {pj === 1 ? 'partido jugado' : 'partidos jugados'}
             </span>
           </div>
@@ -198,9 +197,9 @@ const clubClubObj = jugador?.club_slug
           <div class="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-4">
             <!-- Puntos por partido -->
             <div class="card-vigor flex flex-col justify-between border-t-2 border-t-orange-500 p-4">
-              <span class="text-[0.68rem] font-black uppercase tracking-widest text-paper/60">Puntos / Partido</span>
+              <span class="text-[0.68rem] font-black text-paper/60">Puntos / Partido</span>
               <div class="my-2 flex items-baseline gap-2">
-                <span class="num text-3xl sm:text-4xl font-black leading-none text-orange-500 glow-orange">{ppg}</span>
+                <span class="num text-3xl sm:text-4xl font-black leading-none text-orange-500">{ppg}</span>
                 <span class="text-[0.7rem] font-bold text-paper/50 uppercase">PPG</span>
               </div>
               <span class="text-[0.68rem] font-semibold text-paper/50">Récord: <strong class="text-gold-400">{maxPuntos} pts</strong></span>
@@ -208,7 +207,7 @@ const clubClubObj = jugador?.club_slug
 
             <!-- Rebotes por partido -->
             <div class="card-vigor flex flex-col justify-between border-t-2 border-t-gold-400 p-4">
-              <span class="text-[0.68rem] font-black uppercase tracking-widest text-paper/60">Rebotes / Partido</span>
+              <span class="text-[0.68rem] font-black text-paper/60">Rebotes / Partido</span>
               <div class="my-2 flex items-baseline gap-2">
                 <span class="num text-3xl sm:text-4xl font-black leading-none text-gold-400">{rpg}</span>
                 <span class="text-[0.7rem] font-bold text-paper/50 uppercase">RPG</span>
@@ -218,7 +217,7 @@ const clubClubObj = jugador?.club_slug
 
             <!-- Asistencias por partido -->
             <div class="card-vigor flex flex-col justify-between border-t-2 border-t-blue-400 p-4">
-              <span class="text-[0.68rem] font-black uppercase tracking-widest text-paper/60">Asistencias / Partido</span>
+              <span class="text-[0.68rem] font-black text-paper/60">Asistencias / Partido</span>
               <div class="my-2 flex items-baseline gap-2">
                 <span class="num text-3xl sm:text-4xl font-black leading-none text-blue-400">{apg}</span>
                 <span class="text-[0.7rem] font-bold text-paper/50 uppercase">APG</span>
@@ -228,7 +227,7 @@ const clubClubObj = jugador?.club_slug
 
             <!-- Valoración / Impacto -->
             <div class="card-vigor flex flex-col justify-between border-t-2 border-t-emerald-400 p-4">
-              <span class="text-[0.68rem] font-black uppercase tracking-widest text-paper/60">Impacto / Eficiencia</span>
+              <span class="text-[0.68rem] font-black text-paper/60">Impacto / Eficiencia</span>
               <div class="my-2 flex items-baseline gap-2">
                 <span class="num text-3xl sm:text-4xl font-black leading-none text-emerald-400">+{eff}</span>
                 <span class="text-[0.7rem] font-bold text-paper/50 uppercase">VAL</span>
@@ -243,11 +242,10 @@ const clubClubObj = jugador?.club_slug
           partidos.length > 0 && (
             <section class="mt-8" aria-labelledby="t-grafico">
               <div class="mb-4 flex items-center justify-between gap-3 border-b border-navy-700/60 pb-2.5">
-                <h2 id="t-grafico" class="m-0 text-lg sm:text-xl font-black uppercase tracking-wide text-paper flex items-center gap-2">
-                  <span class="h-2 w-2 rounded-full bg-gold-400"></span>
+                <h2 id="t-grafico" class="m-0 text-lg sm:text-xl font-black text-paper flex items-center gap-2">
                   Evolución de Anotación por Partido
                 </h2>
-                <span class="text-[0.7rem] font-bold uppercase tracking-wider text-paper/50">Boxscore oficial</span>
+                <span class="text-[0.7rem] font-bold text-paper/50">Boxscore oficial</span>
               </div>
 
               <div class="card-vigor p-5 sm:p-6">
@@ -286,11 +284,10 @@ const clubClubObj = jugador?.club_slug
         <!-- HISTORIAL DE PARTIDOS (GAME LOG) -->
         <section class="mt-8" aria-labelledby="t-gamelog">
           <div class="mb-4 flex items-center justify-between gap-3 border-b border-navy-700/60 pb-2.5">
-            <h2 id="t-gamelog" class="m-0 text-lg sm:text-xl font-black uppercase tracking-wide text-paper flex items-center gap-2">
-              <span class="h-2 w-2 rounded-full bg-blue-400"></span>
+            <h2 id="t-gamelog" class="m-0 text-lg sm:text-xl font-black text-paper flex items-center gap-2">
               Historial de Partidos (Game Log)
             </h2>
-            <span class="text-[0.7rem] font-bold uppercase tracking-wider text-paper/50">Planillas verificadas</span>
+            <span class="text-[0.7rem] font-bold text-paper/50">Planillas verificadas</span>
           </div>
 
           {partidos.length === 0 ? (
@@ -302,16 +299,16 @@ const clubClubObj = jugador?.club_slug
               <table class="num w-full min-w-[560px] border-collapse text-center">
                 <thead>
                   <tr class="bg-navy-950/80 border-b border-navy-700/80">
-                    <th scope="col" class="px-3 py-2.5 text-left text-[0.65rem] font-black uppercase tracking-wider text-paper/70">Fecha</th>
-                    <th scope="col" class="px-3 py-2.5 text-left text-[0.65rem] font-black uppercase tracking-wider text-paper/70">Rival</th>
-                    <th scope="col" class="px-2 py-2.5 text-center text-[0.65rem] font-black uppercase tracking-wider text-paper/70">Res</th>
-                    <th scope="col" class="px-2 py-2.5 text-right text-[0.65rem] font-black uppercase tracking-wider text-paper/70">MIN</th>
-                    <th scope="col" class="px-3 py-2.5 text-right text-[0.65rem] font-black uppercase tracking-wider text-orange-400">PTS</th>
-                    <th scope="col" class="px-2 py-2.5 text-right text-[0.65rem] font-black uppercase tracking-wider text-paper/70">REB</th>
-                    <th scope="col" class="px-2 py-2.5 text-right text-[0.65rem] font-black uppercase tracking-wider text-paper/70">AS</th>
-                    <th scope="col" class="px-2 py-2.5 text-right text-[0.65rem] font-black uppercase tracking-wider text-paper/70">RO</th>
-                    <th scope="col" class="px-2 py-2.5 text-right text-[0.65rem] font-black uppercase tracking-wider text-paper/70">TA</th>
-                    <th scope="col" class="px-2 py-2.5 text-right text-[0.65rem] font-black uppercase tracking-wider text-paper/70">FR</th>
+                    <th scope="col" class="px-3 py-2.5 text-left text-[0.65rem] font-black text-paper/70">Fecha</th>
+                    <th scope="col" class="px-3 py-2.5 text-left text-[0.65rem] font-black text-paper/70">Rival</th>
+                    <th scope="col" class="px-2 py-2.5 text-center text-[0.65rem] font-black text-paper/70">Res</th>
+                    <th scope="col" class="px-2 py-2.5 text-right text-[0.65rem] font-black text-paper/70">MIN</th>
+                    <th scope="col" class="px-3 py-2.5 text-right text-[0.65rem] font-black text-orange-400">PTS</th>
+                    <th scope="col" class="px-2 py-2.5 text-right text-[0.65rem] font-black text-paper/70">REB</th>
+                    <th scope="col" class="px-2 py-2.5 text-right text-[0.65rem] font-black text-paper/70">AS</th>
+                    <th scope="col" class="px-2 py-2.5 text-right text-[0.65rem] font-black text-paper/70">RO</th>
+                    <th scope="col" class="px-2 py-2.5 text-right text-[0.65rem] font-black text-paper/70">TA</th>
+                    <th scope="col" class="px-2 py-2.5 text-right text-[0.65rem] font-black text-paper/70">FR</th>
                   </tr>
                 </thead>
                 <tbody class="divide-y divide-navy-800/80">
@@ -335,7 +332,7 @@ const clubClubObj = jugador?.club_slug
                         <td class="px-2 py-2.5 text-center whitespace-nowrap">
                           <a href={`/partidos/${p.partido_id}`} class="no-underline">
                             <span
-                              class={`inline-block rounded-full px-2 py-0.5 text-[0.65rem] font-black uppercase ${
+                              class={`inline-block rounded px-2 py-0.5 text-[0.65rem] font-black uppercase ${
                                 esVictoria ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/30' : 'bg-red-500/20 text-red-400 border border-red-500/30'
                               }`}
                             >

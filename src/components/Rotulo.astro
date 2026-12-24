@@ -1,10 +1,10 @@
 ---
-// Rótulo de sección: mayúsculas doradas con tracking ancho (Docs/11 §2).
+// Línea de contexto sobre el título de una página.
 interface Props {
   id?: string;
 }
 ---
 
-<p class="mb-4 text-[0.78rem] font-extrabold tracking-[0.22em] text-gold-400 uppercase" id={Astro.props.id}>
+<p class="mb-2 text-sm font-bold text-gold-400" id={Astro.props.id}>
   <slot />
 </p>

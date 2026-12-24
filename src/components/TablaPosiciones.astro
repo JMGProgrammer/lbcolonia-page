@@ -1,6 +1,6 @@
 ---
-// Tabla de posiciones: columnas del mockup (# Equipo PJ PG PP GF GC DIF PTS).
-// Los tie-breakers extra (pw/pdw) se usan en el ORDER del backend, no se muestran.
+// Tabla de posiciones. En móvil se ocultan GF/GC para que entre sin desplazamiento.
+import Escudo from './Escudo.astro';
 import type { FilaTabla } from '../lib/data';
 
 interface Props {
@@ -8,54 +8,55 @@ interface Props {
   caption?: string;
 }
 const { filas, caption } = Astro.props;
+const columnas = [
+  { t: 'PJ', n: 'Partidos jugados', c: '' },
+  { t: 'PG', n: 'Partidos ganados', c: '' },
+  { t: 'PP', n: 'Partidos perdidos', c: '' },
+  { t: 'GF', n: 'Puntos a favor', c: 'hidden md:table-cell' },
+  { t: 'GC', n: 'Puntos en contra', c: 'hidden md:table-cell' },
+  { t: 'DIF', n: 'Diferencia', c: 'hidden sm:table-cell' },
+  { t: 'PTS', n: 'Puntos de tabla', c: '' },
+];
+const celda = 'num px-1.5 py-3 text-right sm:px-3';
 ---
 
-<div class="card-vigor overflow-hidden border border-navy-700/80 shadow-2xl">
-  <div class="overflow-x-auto">
-    {
-      filas.length === 0 ? (
-        <p class="p-8 text-center text-sm font-semibold text-paper-muted">Aún no hay partidos publicados de este torneo.</p>
-      ) : (
-        <table class="min-w-[600px] w-full border-collapse bg-navy-950/60">
-          {caption && <caption class="bg-navy-900/90 px-4 py-3 text-left text-xs sm:text-sm font-black uppercase tracking-widest text-gold-400 border-b border-navy-700/70">{caption}</caption>}
-          <thead>
-            <tr class="border-b border-navy-700/80">
-              {['#', 'Equipo', 'PJ', 'PG', 'PP', 'GF', 'GC', 'DIF', 'PTS'].map((h, i) => (
-                <th
-                  scope="col"
-                  class={`whitespace-nowrap bg-orange-500 px-3.5 py-3 text-xs font-black uppercase tracking-wider text-ink shadow-sm ${
-                    i === 0 ? 'text-left w-12' : i === 1 ? 'text-left' : 'text-right'
-                  }`}
-                >
-                  {h}
+<div class="card-vigor overflow-x-auto">
+  {
+    filas.length === 0 ? (
+      <p class="p-8 text-center text-paper-muted">Aún no hay partidos publicados de este torneo.</p>
+    ) : (
+      <table class="w-full border-collapse text-sm sm:text-base">
+        {caption && <caption class="sr-only">{caption}</caption>}
+        <thead>
+          <tr class="border-b-[3px] border-orange-500 text-sm text-paper-muted">
+            <th scope="col" class="w-9 px-2 py-3 text-center sm:px-3">#</th>
+            <th scope="col" class="px-1.5 py-3 text-left">Equipo</th>
+            {columnas.map((c) => (
+              <th scope="col" class={`${celda} ${c.c}`}><abbr title={c.n} class="no-underline">{c.t}</abbr></th>
+            ))}
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-navy-700/50">
+          {filas.map((f, i) => {
+            const dif = f.dif ?? 0;
+            const valores = [f.pj ?? 0, f.pg ?? 0, f.pp ?? 0, f.gf ?? 0, f.gc ?? 0, `${dif > 0 ? '+' : ''}${dif}`, f.pts ?? 0];
+            return (
+              <tr class="hover:bg-navy-800">
+                <td class={`condensado num px-2 py-3 text-center text-xl font-black sm:px-3 ${i === 0 ? 'bg-orange-500 text-ink' : 'text-paper-muted'}`}>{i + 1}</td>
+                <th scope="row" class="px-1.5 py-3 text-left font-bold">
+                  <span class="flex items-center gap-2">
+                    <span class="hidden min-[420px]:flex"><Escudo club={{ nombre: f.club ?? f.equipo ?? '', slug: '', escudo_url: null, color1: null, color2: null }} tam="xs" /></span>
+                    <span class="condensado text-base uppercase leading-tight sm:text-lg">{(f.equipo ?? '—').replace(/ - (1RA|U\d+)$/i, '')}</span>
+                  </span>
                 </th>
-              ))}
-            </tr>
-          </thead>
-          <tbody class="divide-y divide-navy-800/80">
-            {filas.map((f, i) => {
-              const dif = f.dif ?? 0;
-              const claseDif = dif > 0 ? 'text-emerald-400 font-bold' : dif < 0 ? 'text-red-400 font-bold' : 'text-paper-muted';
-              return (
-                <tr class="hover:bg-navy-800/60 transition-colors">
-                  <td class={`px-3.5 py-3.5 text-sm ${i === 0 ? 'font-black text-gold-400' : 'font-bold text-paper-muted'}`}>{i + 1}</td>
-                  <td class="px-3.5 py-3.5 text-sm sm:text-base font-extrabold text-paper">{f.equipo ?? '—'}</td>
-                  <td class="num px-3.5 py-3.5 text-right text-sm font-bold">{f.pj ?? 0}</td>
-                  <td class="num px-3.5 py-3.5 text-right text-sm font-bold text-emerald-400">{f.pg ?? 0}</td>
-                  <td class="num px-3.5 py-3.5 text-right text-sm font-bold text-red-400">{f.pp ?? 0}</td>
-                  <td class="num px-3.5 py-3.5 text-right text-sm font-bold text-paper/80">{f.gf ?? 0}</td>
-                  <td class="num px-3.5 py-3.5 text-right text-sm font-bold text-paper/80">{f.gc ?? 0}</td>
-                  <td class={`num px-3.5 py-3.5 text-right text-sm ${claseDif}`}>
-                    {dif > 0 ? '+' : dif < 0 ? '−' : ''}
-                    {Math.abs(dif)}
-                  </td>
-                  <td class="num px-3.5 py-3.5 text-right text-base sm:text-lg font-black text-orange-500 glow-orange">{f.pts ?? 0}</td>
-                </tr>
-              );
-            })}
-          </tbody>
-        </table>
-      )
-    }
-  </div>
+                {valores.map((v, j) => (
+                  <td class={`${celda} ${columnas[j].c} ${j === 6 ? 'condensado text-2xl font-black text-orange-500' : ''}`}>{v}</td>
+                ))}
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    )
+  }
 </div>

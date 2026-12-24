@@ -37,7 +37,7 @@ const partidosFiltrados = partidos.filter(
 );
 const grupos = agruparPorRonda(partidosFiltrados);
 const chipClase = (activa: boolean) =>
-  `rounded-full border px-4 py-1.5 text-[0.8rem] font-bold uppercase tracking-[0.09em] no-underline transition-colors ${
+  `rounded border px-4 py-1.5 text-[0.8rem] font-bold uppercase tracking-[0.09em] no-underline transition-colors ${
     activa ? 'border-orange-500 bg-orange-500 text-ink' : 'border-navy-700 text-paper-muted hover:border-orange-500 hover:text-paper'
   }`;
 const link = (over: Record<string, string | null>): string => {
@@ -74,7 +74,7 @@ const jsonLd = partidos
     {torneo && <p class="text-sm text-paper-muted">Fechas, horarios y sedes del torneo. Los resultados aparecen cuando la liga los publica.</p>}
 
     <div class="mt-6">
-      <p class="mb-2.5 text-[0.72rem] font-extrabold uppercase tracking-[0.18em] text-gold-400">Filtrar por club</p>
+      <p class="mb-2.5 text-[0.72rem] font-extrabold text-gold-400">Filtrar por club</p>
       <div class="flex flex-wrap gap-2">
         <a href={link({ ronda: ronda, club: null } as Record<string, string | null>)} class={chipClase(!club)} aria-current={!club ? 'true' : undefined}>
           Todos
@@ -88,7 +88,7 @@ const jsonLd = partidos
     </div>
 
     <div class="mt-5">
-      <p class="mb-2.5 text-[0.72rem] font-extrabold uppercase tracking-[0.18em] text-gold-400">Fechas</p>
+      <p class="mb-2.5 text-[0.72rem] font-extrabold text-gold-400">Fechas</p>
       <div class="flex flex-wrap gap-2">
         <a href={link({ ronda: null, club: club })} class={chipClase(!ronda)} aria-current={!ronda ? 'true' : undefined}>
           Todas

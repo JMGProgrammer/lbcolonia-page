@@ -1,0 +1,74 @@
+---
+// Una fecha con el formato del afiche de fixture: bloque naranja + los partidos.
+import Escudo from './Escudo.astro';
+import type { PartidoVista } from '../lib/data';
+import { etiquetaEstado, fechaCorta, horaCorta, rondaLabel } from '../lib/fmt';
+
+interface Props {
+  titulo: string;
+  ronda: string;
+  partidos: PartidoVista[];
+}
+const { titulo, ronda, partidos } = Astro.props;
+const [dia, fecha] = fechaCorta(partidos[0].fecha_hora).split(' ');
+const sedes = [...new Set(partidos.map((p) => p.sede).filter(Boolean))];
+const sedeComun = sedes.length === 1 ? sedes[0] : null;
+
+const filas = partidos.map((p) => {
+  const jugado = p.publicado && (p.estado === 'finalizado' || p.estado === 'walkover');
+  const wo = p.estado === 'walkover';
+  const equipos = [
+    { eq: p.local, puntos: p.puntos_local },
+    { eq: p.visitante, puntos: p.puntos_visitante },
+  ].map((e, i) => ({
+    club: e.eq?.clubes,
+    puntos: jugado && !wo ? (e.puntos ?? 0) : null,
+    gana:
+      jugado &&
+      (wo ? e.eq?.id === p.walkover_ganador_id : (e.puntos ?? 0) > ((i ? p.puntos_local : p.puntos_visitante) ?? 0)),
+  }));
+  const estado = jugado
+    ? wo ? 'W.O.' : 'Final'
+    : p.estado === 'programado' ? horaCorta(p.fecha_hora)
+    : p.estado === 'finalizado' ? 'A confirmar'
+    : etiquetaEstado(p.estado).texto;
+  return { p, jugado, equipos, estado };
+});
+---
+
+<section class="overflow-hidden rounded-panel bg-navy-900" aria-label={`${titulo}: ${rondaLabel(ronda)}`}>
+  <div class="flex flex-col md:flex-row">
+    <header class="condensado flex shrink-0 items-baseline justify-between gap-3 bg-orange-500 px-5 py-3 text-ink md:w-44 md:flex-col md:items-start md:justify-center md:gap-1 md:py-5">
+      <h2 class="m-0 text-xl font-black leading-none">{titulo}</h2>
+      <p class="num m-0 text-2xl font-black leading-none md:text-5xl">{fecha}</p>
+      <p class="m-0 text-sm font-bold">{rondaLabel(ronda)}, {dia.toLowerCase()}</p>
+    </header>
+
+    <div class="grid min-w-0 flex-1 lg:grid-cols-2">
+      {
+        filas.map(({ p, jugado, equipos, estado }, i) => (
+          <a
+            href={`/partidos/${p.id}`}
+            class={`block min-w-0 p-4 no-underline hover:bg-navy-800 sm:px-5 ${i ? 'border-t border-navy-700/60' : ''} ${i === 1 ? 'lg:border-l lg:border-t-0' : ''}`}
+          >
+            <span class={`num mb-2 block text-sm font-bold ${jugado ? 'text-paper-muted' : 'text-gold-400'}`}>{estado}</span>
+            {equipos.map((e) => (
+              <span class="flex items-center gap-3 py-1">
+                <Escudo club={e.club} tam="sm" />
+                <span class={`condensado min-w-0 flex-1 truncate text-xl font-extrabold uppercase ${jugado && !e.gana ? 'text-paper-muted' : 'text-paper'}`}>
+                  {e.club?.nombre ?? 'A confirmar'}
+                </span>
+                {e.puntos !== null && (
+                  <strong class={`condensado num text-3xl font-black leading-none ${e.gana ? 'text-orange-500' : 'text-paper-muted'}`}>{e.puntos}</strong>
+                )}
+              </span>
+            ))}
+            {!sedeComun && p.sede && <span class="mt-2 block text-sm text-paper-muted">{p.sede}</span>}
+            {p.nota_publica && <span class="mt-2 block text-sm text-gold-400">{p.nota_publica}</span>}
+          </a>
+        ))
+      }
+    </div>
+  </div>
+  {sedeComun && <p class="m-0 border-t border-navy-700/60 px-5 py-2.5 text-sm text-paper-muted">{sedeComun}</p>}
+</section>

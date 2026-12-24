@@ -32,14 +32,14 @@ const aria = `${rondaLabel(partido.ronda)} · ${fechaCorta(partido.fecha_hora)} 
 const marco =
   'card-vigor grid min-w-0 gap-3 p-4 no-underline transition-all duration-200 ' +
   'md:grid-cols-[84px_minmax(0,1fr)_72px_minmax(0,1fr)_116px_minmax(0,170px)] md:items-center md:gap-4 md:py-3.5' +
-  (esResultado ? ' hover:border-orange-500/50 hover:shadow-xl' : '');
+  (esResultado ? ' hover:border-orange-500/50 hover:' : '');
 const nombre = 'min-w-0 truncate text-[0.95rem] sm:text-base font-bold';
 ---
 
 <Tag href={esResultado ? `/partidos/${partido.id}` : undefined} aria-label={aria} class={marco}>
   <!-- fecha / hora -->
   <div class="flex items-baseline justify-between gap-2 border-b border-navy-700/60 pb-2 md:block md:border-b-0 md:border-r md:pb-0 md:pr-3">
-    <strong class="block text-xs font-black uppercase tracking-wider text-gold-400">{fechaCorta(partido.fecha_hora)}</strong>
+    <strong class="block text-xs font-black text-gold-400">{fechaCorta(partido.fecha_hora)}</strong>
     <span class="num text-lg font-black text-paper">{horaCorta(partido.fecha_hora)}</span>
   </div>
 
@@ -64,7 +64,7 @@ const nombre = 'min-w-0 truncate text-[0.95rem] sm:text-base font-bold';
 
   <!-- estado + sede (en móvil comparten fila) -->
   <div class="flex items-center gap-2 md:justify-center">
-    <span class={`whitespace-nowrap rounded-full px-2.5 py-0.5 text-[0.7rem] font-black uppercase tracking-wider ${tonoBadge[badge.tono] ?? tonoBadge.gris}`}>{badge.texto}</span>
+    <span class={`whitespace-nowrap rounded px-2.5 py-0.5 text-[0.7rem] font-black ${tonoBadge[badge.tono] ?? tonoBadge.gris}`}>{badge.texto}</span>
   </div>
   <p class="m-0 min-w-0 text-xs font-medium leading-snug text-paper/70 line-clamp-2 md:text-right">
     {partido.sede ?? 'Sede a confirmar'}
